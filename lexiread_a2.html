@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LexiRead" />
+  <meta name="theme-color" content="#0d0f14" id="themeColorMeta" />
+  <title>LexiRead — Английский A2</title>
+
+  <!-- Inline SVG Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M132 156c0-18 14-32 32-32h72c24 0 44 12 56 30 12-18 32-30 56-30h24c18 0 32 14 32 32v200c0 18-14 32-32 32h-24c-24 0-44 12-56 30-12-18-32-30-56-30h-72c-18 0-32-14-32-32V156z' fill='none' stroke='%23ffffff' stroke-width='26' stroke-linejoin='round'/%3E%3Cline x1='292' y1='154' x2='292' y2='384' stroke='%23ffffff' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Inline Web App Manifest for PWA -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22LexiRead%20%E2%80%94%20%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20A2%22%2C%22short_name%22%3A%22LexiRead%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d0f14%22%2C%22theme_color%22%3A%22%230d0f14%22%2C%22orientation%22%3A%22portrait%22%7D" />
+
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --bg-card: #161922;
+      --bg-card-hover: #1e222e;
+      --bg-input: #1f2430;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f9;
+      --text-secondary: #a0a8b8;
+      --text-muted: #6e778a;
+      --accent: #38bdf8;
+      --accent-solid: #0ea5e9;
+      --accent-indigo: #6366f1;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-glow: rgba(56, 189, 248, 0.28);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --nav-bg: rgba(15, 18, 25, 0.88);
+      --sheet-bg: #171b24;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.light {
+      --bg: #f2f4f8;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #e9edf4;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-solid: #0284c7;
+      --accent-indigo: #4f46e5;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-glow: rgba(2, 132, 199, 0.22);
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --sheet-bg: #ffffff;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-top: calc(var(--safe-top) + 60px);
+      padding-bottom: calc(var(--safe-bottom) + 84px);
+    }
+
+    /* Top Header */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+    }
+
+    .top-header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-solid), var(--accent-indigo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .brand-level {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      transition: transform 0.12s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.93); }
+
+    .pill-btn {
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-solid), var(--accent-indigo));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .pill-btn.success {
+      background: var(--green);
+      color: #fff;
+    }
+    .pill-btn.danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      height: 62px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 4px 8px;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .nav-tab svg { width: 22px; height: 22px; stroke-width: 2; }
+    .nav-tab.active { color: var(--accent); }
+
+    .nav-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 22px);
+      background: var(--accent-solid);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 14px 16px 24px;
+      animation: fadeIn 0.18s ease;
+    }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-solid);
+      border-color: var(--accent-solid);
+      color: #fff;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .card-clickable:active {
+      transform: scale(0.985);
+      background: var(--bg-card-hover);
+    }
+
+    .article-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag.level { background: var(--bg-input); color: var(--text-secondary); }
+    .tag.read { background: var(--green-soft); color: var(--green); }
+    .tag.custom { background: var(--amber-soft); color: var(--amber); }
+
+    .article-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+
+    .article-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    .article-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Reader Overlay */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .reader-overlay.open {
+      display: flex;
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .reader-header {
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+      flex-shrink: 0;
+    }
+
+    .reader-header-row {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-solid);
+      color: #fff;
+    }
+
+    .mini-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn.success {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .reader-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 18px calc(var(--safe-bottom) + 80px);
+    }
+
+    .reader-content {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .reader-banner {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .reader-article-title {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.22;
+      margin: 0 0 8px;
+    }
+
+    .reader-body {
+      font-size: var(--reader-font-size, 18px);
+      line-height: 1.75;
+    }
+
+    .reader-paragraph { margin: 0 0 1.25em; }
+
+    .sentence-span {
+      border-radius: 6px;
+      padding: 1px 0;
+      transition: background 0.15s ease;
+    }
+
+    .reader-body.mode-sentence .sentence-span { cursor: pointer; }
+    .sentence-span.sentence-active {
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .word-token {
+      border-radius: 5px;
+      padding: 1px 1px;
+      cursor: pointer;
+    }
+
+    .reader-body.mode-word .word-token.word-selected {
+      background: var(--accent-solid);
+      color: #fff;
+    }
+
+    .word-token.word-saved {
+      border-bottom: 2px dotted var(--green);
+    }
+
+    .inline-trans-box {
+      display: block;
+      margin: 8px 0 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-left: 4px solid var(--accent-solid);
+      font-size: 15px;
+      line-height: 1.5;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .inline-trans-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .inline-action-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 720px;
+      background: var(--sheet-bg);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 18px calc(var(--safe-bottom) + 20px);
+      box-shadow: var(--shadow);
+      max-height: 86dvh;
+      overflow-y: auto;
+      animation: sheetSlideUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-word-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-word-en { font-size: 26px; font-weight: 800; line-height: 1.15; }
+    .sheet-word-base { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .sheet-word-ru { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 14px; min-height: 28px; }
+
+    .sheet-actions { display: flex; gap: 10px; margin-bottom: 16px; }
+    .sheet-actions .pill-btn { flex: 1; height: 44px; font-size: 15px; }
+
+    .context-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .context-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .context-card-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .context-en { font-size: 15px; line-height: 1.5; margin-bottom: 10px; }
+    .context-en mark {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 5px;
+    }
+
+    .context-ru-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--accent-solid);
+    }
+
+    .context-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 24px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch.on { background: var(--accent-solid); border-color: var(--accent-solid); }
+    .switch.on::after { transform: translateX(16px); }
+
+    /* Dictionary */
+    .search-bar {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-bar:focus { border-color: var(--accent-solid); }
+
+    .dict-list { display: flex; flex-direction: column; gap: 10px; }
+    .dict-item { padding: 14px; }
+    .dict-item-top { display: flex; justify-content: space-between; gap: 10px; }
+    .dict-word { font-size: 17px; font-weight: 800; }
+    .dict-trans { font-size: 15px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .dict-context {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .dict-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mastery-dots { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+    .dot.filled { background: var(--green); }
+
+    /* Unified Training Setup */
+    .setup-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin: 14px 0 8px;
+    }
+
+    .choice-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .choice-btn {
+      padding: 12px 8px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-solid);
+      color: var(--accent);
+    }
+
+    .choice-num {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .flow-preview {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .flow-steps-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .flow-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      color: var(--text);
+    }
+
+    /* Active Training Arena */
+    .train-arena { display: none; }
+    .train-arena.active { display: block; }
+
+    .train-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-solid), var(--accent-indigo));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .phase-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .quiz-prompt-card {
+      text-align: center;
+      padding: 26px 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-word {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+    .quiz-opt {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .quiz-opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    /* Match Pairs (Two Columns, No Timer) */
+    .match-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-tile {
+      min-height: 62px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .match-tile.selected {
+      border-color: var(--accent-solid);
+      background: var(--accent-soft);
+      transform: scale(0.98);
+    }
+
+    .match-tile.matched {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .match-tile.error {
+      border-color: var(--red);
+      background: var(--red-soft);
+      animation: shake 0.25s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* 3D Flashcards */
+    .flashcard-scene {
+      perspective: 1000px;
+      height: 260px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, var(--bg-card), var(--accent-soft));
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--sheet-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 15px;
+      outline: none;
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 66px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 110;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand">
+        <div class="brand-icon">L</div>
+        <span>LexiRead</span>
+        <span class="brand-level">A2</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Сменить тему">🌙</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Настройки">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- TAB 1: LIBRARY -->
+    <section id="view-library" class="view active">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Библиотека A2</h1>
+          <p class="section-sub">12 понятных текстов + перевод слов и предложений</p>
+        </div>
+        <button class="pill-btn" id="openCustomTextBtn">+ Свой текст</button>
+      </div>
+      <div class="filter-pills" id="libCategoryPills">
+        <button class="filter-pill active" data-cat="Все">Все</button>
+        <button class="filter-pill" data-cat="Кибербез">Кибербез</button>
+        <button class="filter-pill" data-cat="Игры">Игры</button>
+        <button class="filter-pill" data-cat="Спорт">Спорт</button>
+        <button class="filter-pill" data-cat="Технологии">Технологии</button>
+        <button class="filter-pill" data-cat="Рассказы">Рассказы</button>
+        <button class="filter-pill" data-cat="Мои тексты">Мои тексты</button>
+      </div>
+      <div id="articleGrid" class="article-grid"></div>
+    </section>
+
+    <!-- TAB 2: DICTIONARY -->
+    <section id="view-dictionary" class="view">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Мой словарь</h1>
+          <p class="section-sub" id="dictSubtitle">0 слов сохранено</p>
+        </div>
+        <button class="pill-btn" id="openAddWordBtn">+ Слово</button>
+      </div>
+      <input type="search" id="dictSearch" class="search-bar" placeholder="Поиск по слову или переводу..." />
+      <div class="filter-pills" id="dictFilters">
+        <button class="filter-pill active" data-filter="all">Все</button>
+        <button class="filter-pill" data-filter="learning">Учу</button>
+        <button class="filter-pill" data-filter="learned">Выучено</button>
+      </div>
+      <div id="dictList" class="dict-list"></div>
+    </section>
+
+    <!-- TAB 3: UNIFIED TRAINING (ЗАЛП БЕЗ ТАЙМЕРА) -->
+    <section id="view-training" class="view">
+      <div id="trainSetup">
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Тренировка залпом</h1>
+            <p class="section-sub">Все упражнения в одном потоке и без таймера</p>
+          </div>
+        </div>
+
+        <div class="setup-label">1. Откуда брать слова</div>
+        <div class="choice-grid-3" id="sourceSelector">
+          <button class="choice-btn active" data-source="learning">
+            <span class="choice-num" id="srcCountLearning">0</span>
+            Мой словарь (Учу)
+          </button>
+          <button class="choice-btn" data-source="all">
+            <span class="choice-num" id="srcCountAll">0</span>
+            Весь словарь
+          </button>
+          <button class="choice-btn" data-source="builtin">
+            <span class="choice-num" id="srcCountBuiltin">350+</span>
+            База текстов A2
+          </button>
+        </div>
+
+        <div class="setup-label">2. Сколько слов в залпе</div>
+        <div class="choice-grid-3" id="sizeSelector">
+          <button class="choice-btn active" data-size="5">
+            <span class="choice-num">5</span>
+            Быстро
+          </button>
+          <button class="choice-btn" data-size="8">
+            <span class="choice-num">8</span>
+            Оптимально
+          </button>
+          <button class="choice-btn" data-size="12">
+            <span class="choice-num">12</span>
+            Плотно
+          </button>
+        </div>
+
+        <div class="flow-preview">
+          <div style="font-weight:700; color:var(--text);">Как пройдёт тренировка:</div>
+          <div>Слова пройдут через 5 мягких этапов подряд — без спешки и без таймера:</div>
+          <div class="flow-steps-chips">
+            <span class="flow-chip">1. Карточки</span>
+            <span class="flow-chip">2. Тест EN→RU</span>
+            <span class="flow-chip">3. Пары</span>
+            <span class="flow-chip">4. Тест RU→EN</span>
+            <span class="flow-chip">5. Письмо</span>
+          </div>
+        </div>
+
+        <button class="pill-btn" id="startBurstBtn" style="width:100%; height:50px; font-size:16px;">▶ Начать тренировку</button>
+      </div>
+
+      <div id="trainArena" class="train-arena"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-tab active" data-tab="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Библиотека</span>
+      </button>
+      <button class="nav-tab" data-tab="dictionary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Словарь</span>
+        <span class="nav-badge" id="navDictBadge" style="display:none;">0</span>
+      </button>
+      <button class="nav-tab" data-tab="training">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Тренировка</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- READER OVERLAY -->
+  <div id="readerOverlay" class="reader-overlay">
+    <div class="reader-header">
+      <div class="reader-header-row">
+        <button class="mini-btn" id="closeReaderBtn">← Назад</button>
+        <div class="segmented" id="readerModeToggle">
+          <button class="seg-btn active" data-rmode="word">Слово</button>
+          <button class="seg-btn" data-rmode="sentence">Предложение</button>
+        </div>
+        <div style="display:flex; gap:5px;">
+          <button class="mini-btn" id="fontDecBtn">A−</button>
+          <button class="mini-btn" id="fontIncBtn">A+</button>
+          <button class="mini-btn" id="headerReadBtn">✓</button>
+        </div>
+      </div>
+    </div>
+    <div class="reader-scroll" id="readerScroll">
+      <div class="reader-content">
+        <div class="reader-banner" id="readerModeBanner"></div>
+        <h2 class="reader-article-title" id="readerTitle"></h2>
+        <div class="article-meta" id="readerMeta" style="margin-bottom:18px;"></div>
+        <div class="reader-body mode-word" id="readerBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORD & CONTEXT BOTTOM SHEET -->
+  <div id="wordSheetBackdrop" class="sheet-backdrop">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-word-row">
+        <div>
+          <div class="sheet-word-en" id="sheetWordEn">word</div>
+          <div class="sheet-word-base" id="sheetWordBase"></div>
+        </div>
+        <button class="icon-btn" id="sheetSpeakWordBtn" aria-label="Озвучить слово">🔊</button>
+      </div>
+      <div class="sheet-word-ru" id="sheetWordRu"></div>
+      <div class="sheet-actions">
+        <button class="pill-btn" id="sheetSaveWordBtn">+ В словарь</button>
+        <button class="pill-btn secondary" id="sheetCloseBtn">Закрыть</button>
+      </div>
+
+      <div class="context-card">
+        <div class="context-card-head">
+          <span class="context-card-title">Контекст · Предложение</span>
+          <button class="inline-action-btn" id="sheetSpeakSentenceBtn">🔊 Озвучить</button>
+        </div>
+        <div class="context-en" id="sheetContextEn"></div>
+        <div class="context-ru-box" id="sheetContextRu" style="display:none;"></div>
+        <div class="context-controls">
+          <button class="pill-btn secondary" id="sheetTranslateSentenceBtn" style="height:34px; font-size:13px;">🌐 Перевести предложение</button>
+          <label class="switch-label" id="autoTransSwitchWrap">
+            <span>Автоперевод контекста</span>
+            <span class="switch" id="autoTransSwitch"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM TEXT -->
+  <div id="customTextModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>Добавить свой текст</span>
+        <button class="icon-btn" data-close-modal="customTextModal">✕</button>
+      </div>
+      <div class="field">
+        <label>Заголовок</label>
+        <input type="text" id="ctTitle" placeholder="Например: My Weekend Trip" />
+      </div>
+      <div class="field">
+        <label>Категория</label>
+        <select id="ctCategory">
+          <option value="Мои тексты" selected>Мои тексты</option>
+          <option value="Кибербез">Кибербез</option>
+          <option value="Игры">Игры</option>
+          <option value="Спорт">Спорт</option>
+          <option value="Технологии">Технологии</option>
+          <option value="Рассказы">Рассказы</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Английский текст (абзацы через пустую строку)</label>
+        <textarea id="ctBody" placeholder="Вставь сюда английский текст..."></textarea>
+      </div>
+      <button class="pill-btn" id="saveCustomTextBtn" style="width:100%; height:44px;">Сохранить</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD WORD -->
+  <div id="addWordModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>Добавить слово</span>
+        <button class="icon-btn" data-close-modal="addWordModal">✕</button>
+      </div>
+      <div class="field">
+        <label>Английское слово</label>
+        <input type="text" id="awEn" placeholder="например: habit" />
+      </div>
+      <div class="field">
+        <label>Перевод на русский</label>
+        <input type="text" id="awRu" placeholder="например: привычка" />
+      </div>
+      <div class="field">
+        <label>Пример предложения (необязательно)</label>
+        <input type="text" id="awContext" placeholder="Reading every day is a good habit." />
+      </div>
+      <button class="pill-btn" id="saveManualWordBtn" style="width:100%; height:44px;">Добавить в словарь</button>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>Настройки и данные</span>
+        <button class="icon-btn" data-close-modal="settingsModal">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="pill-btn secondary" id="exportJsonBtn" style="width:100%; height:42px;">📦 Экспорт бэкапа (JSON)</button>
+        <button class="pill-btn secondary" id="importJsonBtn" style="width:100%; height:42px;">📥 Импорт из JSON</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+        <button class="pill-btn secondary" id="exportCsvBtn" style="width:100%; height:42px;">📊 Экспорт словаря в CSV</button>
+        <button class="pill-btn danger" id="clearCacheBtn" style="width:100%; height:42px;">🧹 Очистить кэш переводов</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================================
+         1. 12 LONG, ENGAGING A2-LEVEL ARTICLES
+         ========================================================================= */
+      const BUILTIN_ARTICLES = [
+        {
+          id: 'a2-phishing',
+          title: 'The Fake Login Page',
+          category: 'Кибербез',
+          level: 'A2',
+          desc: 'История о том, как сотрудник получил срочное письмо на работе и вовремя заметил поддельную страницу входа.',
+          paragraphs: [
+            "On Tuesday morning, Alex opened his work email and drank his first cup of coffee. There were twelve new messages, and one of them looked very urgent. The subject line said: 'Action needed: your company password expires in two hours.'",
+            "Alex felt a little nervous because he had an important meeting at ten o'clock. He did not want to lose access to his files before the call. The email had the company logo at the top and a big blue button that said 'Update Password Now'.",
+            "Before clicking the button, Alex stopped for a moment. He remembered a short security talk from last month. His manager said that attackers love to use fear and speed. When people hurry, they make simple mistakes.",
+            "Alex looked closely at the sender's email address. The name said 'IT Support', but the address ended with 'company-help-desk.net' instead of the real company domain. That was the first red flag. Next, he moved his mouse over the blue button without clicking it. The link pointed to a strange website with random letters.",
+            "He did not open the page and did not type his password. Instead, Alex took a screenshot and sent the email to the real security team. Ten minutes later, they thanked him and sent a warning to the whole office.",
+            "That day, Alex learned a simple lesson. Good security is not only about expensive software. Sometimes, taking five extra seconds to check a link can save the entire company."
+          ]
+        },
+        {
+          id: 'a2-passwords',
+          title: 'One Password for Everything',
+          category: 'Кибербез',
+          level: 'A2',
+          desc: 'Почему один и тот же пароль для всех сайтов — опасная привычка, и как менеджер паролей и 2FA спасают аккаунты.',
+          paragraphs: [
+            "For many years, Nina used the same password on every website. It was the name of her first dog and her birth year. It was easy to remember, so she used it for her email, her online bank, her shopping apps, and even a small cooking forum.",
+            "One Friday evening, Nina got a strange text message on her phone. Someone was trying to buy an expensive laptop from her favorite online store. She quickly opened her email, but her password did not work anymore. Somebody had already changed it.",
+            "Nina called her friend Max, who worked in IT. Max explained what happened in simple words. Two weeks earlier, the small cooking forum had a data leak. Hackers stole thousands of emails and passwords from that site. Then they used a simple program to test those same passwords on popular banks and stores.",
+            "It took Nina the whole weekend to fix the problem. She had to call her bank, block her card, and contact support for three different apps. She felt tired and angry at herself, because the whole mess started from one lazy habit.",
+            "On Sunday night, Max helped her set up a password manager. Now the app creates long, unique passwords for every site, and Nina only needs to remember one master password. She also turned on two-factor authentication for her email and bank.",
+            "Today, even if a small website loses her password, her main accounts stay safe. Nina tells all her friends the same thing: never use one key for every door in your life."
+          ]
+        },
+        {
+          id: 'a2-wifi',
+          title: 'The Stranger on the Wi-Fi',
+          category: 'Кибербез',
+          level: 'A2',
+          desc: 'В два часа ночи интернет дома внезапно замедлился, и Даниил обнаружил в своей сети чужое устройство.',
+          paragraphs: [
+            "It was two o'clock in the morning, and Dan could not sleep. He decided to watch a movie on his laptop, but the video stopped every ten seconds. His home internet was usually very fast, especially late at night when nobody else was awake.",
+            "Dan checked his phone, and the connection was slow there too. At first, he thought the problem was his internet provider. He walked to the hallway, looked at the router, and saw that the activity light was blinking very quickly. Something was downloading a huge amount of data.",
+            "Curious, Dan opened the router settings page in his browser. He clicked on the list of connected devices. He saw his laptop, his phone, his smart TV, and one more item at the bottom. The name was 'Unknown-PC-44', and it was using almost all of his internet speed.",
+            "Dan lived alone in a small apartment, so he knew this device was not his. Then he remembered a mistake he made a year ago. When he bought the router, he kept the simple default password printed on the plastic sticker. Probably a neighbor guessed it or used a basic tool to find it.",
+            "Dan did not wait until morning. He immediately blocked the unknown device in the router menu. Next, he changed the Wi-Fi password to a long phrase with numbers and symbols, and he also changed the admin password for the router itself.",
+            "Five minutes later, the movie loaded in full quality without any lag. Dan smiled, turned off the hallway light, and went back to his room. Now he checks his connected devices once a month."
+          ]
+        },
+        {
+          id: 'a2-midnight-match',
+          title: 'One More Match at Midnight',
+          category: 'Игры',
+          level: 'A2',
+          desc: 'Почему после обидного поражения так хочется нажать «Играть ещё раз» и как перестать тильтовать.',
+          paragraphs: [
+            "It is half past midnight, and you just lost a close online match. You feel tired and annoyed, and you know you have to wake up early tomorrow. Still, your hand moves to the mouse and clicks 'Play Again'. Almost every gamer knows this feeling.",
+            "Why is it so hard to stop after a loss? The answer is simple: our brains hate unfinished stories. When you win, you feel happy and satisfied, so it is easier to close the game. When you lose, you feel a small pain and want to fix it right away with one quick victory.",
+            "The problem is that tired players usually play worse. After midnight, your reaction time is slower, and you lose patience much faster. If a teammate makes a small mistake, you get angry. In gaming, people call this state 'tilt'.",
+            "When you are on tilt, you stop thinking clearly. You take bad fights, forget your plan, and lose even more games. Instead of going to bed after one loss, you stay up until three in the morning and lose four matches in a row.",
+            "Experienced players use a simple rule to protect their rank and their sleep. They call it the 'two-loss rule'. If you lose two ranked games in a row, you must stop playing for the evening. You can drink some water, stretch, or watch a funny video instead.",
+            "Games are supposed to be fun, not a second job. Tomorrow, with a fresh mind and eight hours of sleep, you will play much better and actually enjoy every round."
+          ]
+        },
+        {
+          id: 'a2-five-players',
+          title: 'Five Players, One Plan',
+          category: 'Игры',
+          level: 'A2',
+          desc: 'Пятеро друзей собрали команду на выходной онлайн-турнир и поняли, что командная работа важнее личного скилла.',
+          paragraphs: [
+            "Last Saturday, Leo and four of his online friends joined a small weekend tournament. None of them were professional players, and they only had two evenings to practice together. Their goal was simple: win at least one match and have a good time.",
+            "In the first game, things went badly right from the start. Everyone tried to be the hero and play alone. Leo shouted one idea, his friend Sam ran to the other side of the map, and nobody listened to each other. They lost the first round in twenty minutes.",
+            "During the ten-minute break, the team sat in silence on voice chat. Then Kate, the calmest player in the group, spoke up. She said that the other team was not much stronger—they were just more organized. She offered to call the main moves for the next game.",
+            "In the second match, everything changed. Whenever Kate gave a short call, all five players moved together. Nobody argued, and nobody blamed teammates for small mistakes. Even when they fell behind early, they stayed calm and waited for a good moment.",
+            "In the final minutes of the game, they set up a smart trap near the middle of the map. The enemy team walked right into it, and Leo's team won the fight and finished the match. The voice chat exploded with cheers and laughter.",
+            "They did not win the whole tournament, because they lost in the semifinal. Still, Leo remembered that Saturday for a long time. It showed him that five average players with one clear plan can beat five stars who play alone."
+          ]
+        },
+        {
+          id: 'a2-gym-year',
+          title: 'My First Year in the Gym',
+          category: 'Спорт',
+          level: 'A2',
+          desc: 'Честный рассказ о первом годе в тренажёрном зале: страх в первый день, важность техники, сна и регулярности.',
+          paragraphs: [
+            "A year ago, I walked into a gym for the first time in my life. I felt awkward and thought everyone was looking at me. In reality, nobody cared. People were busy with their own workouts, listening to music, and looking at their phones between sets.",
+            "During my first month, I made a classic beginner mistake. I tried to lift heavy weights too soon because I wanted fast results. My back hurt, my shoulders were always sore, and I almost quit after three weeks.",
+            "Luckily, an older trainer gave me some great advice. He told me to lower the weight and focus on clean technique. He explained that muscles grow slowly, and good form keeps you safe from injuries. I followed his plan and started going three times a week.",
+            "After two months, I noticed something interesting. Training was only half of the story. On weeks when I slept only five hours and ate fast food, I felt weak in the gym. When I started sleeping eight hours and eating enough protein, my energy went up.",
+            "Six months later, the gym was no longer a hard task—it became a normal part of my week. My posture improved, my mood was much better, and carrying heavy grocery bags home felt easy.",
+            "Now, after one full year, I am not a bodybuilder, and that is fine. The biggest change is in my head: I learned that small, steady steps every week always beat one crazy workout."
+          ]
+        },
+        {
+          id: 'a2-rain-run',
+          title: 'Morning Run in the Rain',
+          category: 'Спорт',
+          level: 'A2',
+          desc: 'Утренняя пробежка под холодным дождём, когда мозг ищет сотню отговорок, чтобы остаться под одеялом.',
+          paragraphs: [
+            "My alarm rang at seven o'clock on Sunday morning. I opened the curtains and saw grey clouds and steady rain outside. My bed was warm and soft, and a voice in my head immediately said: 'Stay home today. You can run tomorrow.'",
+            "I sat on the edge of the bed for two minutes and thought about it. I knew that if I skipped today, it would be even easier to skip next time. So I made a small deal with myself: I would put on my running shoes and run for just ten minutes.",
+            "When I stepped outside, the cold rain hit my face. The streets were empty, and the park looked quiet and dark. The first five minutes were uncomfortable. My legs felt heavy, and my jacket was already wet.",
+            "Then something nice happened. My body warmed up, my breathing became steady, and I stopped thinking about the rain. The air smelled fresh, like wet grass and trees. Because nobody else was in the park, it felt like the whole city belonged to me.",
+            "Ten minutes passed, and I did not want to stop. I finished my usual five-kilometer loop and walked home with a big smile on my face. After a hot shower and a cup of tea, I felt awake and proud of myself.",
+            "That morning taught me a useful trick. The hardest part of any workout is never the running itself—it is simply opening the front door."
+          ]
+        },
+        {
+          id: 'a2-linux',
+          title: 'Why Servers Love Linux',
+          category: 'Технологии',
+          level: 'A2',
+          desc: 'Простое объяснение, почему почти весь современный интернет, облака и смартфоны работают на Linux.',
+          paragraphs: [
+            "When most people think about computers, they think of Windows or macOS. However, if you look behind the scenes of the modern internet, a different system is doing most of the heavy work. Its name is Linux, and it runs on millions of servers around the world.",
+            "Linux started in 1991 as a small personal project by a Finnish student named Linus Torvalds. He shared his code online for free, and developers from all over the world began to improve it. Today, Linux is open-source, which means anyone can read, use, and fix the code.",
+            "Companies love Linux for three main reasons. First, it is free to install on thousands of machines, which saves a lot of money. Second, it is very stable. A Linux server can run for months or even years without crashing or needing a restart.",
+            "Third, Linux is light and flexible. A server does not need colorful buttons, animations, or a desktop wallpaper. Engineers usually control Linux servers through a simple text window called a terminal. This uses very little memory and leaves more power for websites and apps.",
+            "You probably use Linux every single day without knowing it. Android phones use the Linux kernel at their core. Smart TVs, Wi-Fi routers, supercomputers, and even some systems on space rockets run on Linux.",
+            "Learning the basics of Linux is a great skill for anyone who likes technology. Even knowing ten simple terminal commands can help you understand how the internet really works."
+          ]
+        },
+        {
+          id: 'a2-no-phone',
+          title: '24 Hours Without a Phone',
+          category: 'Технологии',
+          level: 'A2',
+          desc: 'Эксперимент: один обычный день в большом городе без смартфона, карт, мессенджеров и музыки.',
+          paragraphs: [
+            "Last Sunday, I decided to try a simple experiment: twenty-four hours without my smartphone. I turned it off on Saturday night, put it in a desk drawer, and used an old plastic alarm clock to wake up.",
+            "The first hour was surprisingly strange. While making breakfast, my hand reached for my pocket three times just to check the news or messages. Without a screen, the kitchen felt very quiet, and I actually tasted my food instead of scrolling.",
+            "At noon, I went to meet my friend Tom at a cafe in the city center. Because I had no digital map, I wrote the address on a small piece of paper before leaving home. On the bus, I looked out the window instead of staring down. Almost every other passenger was looking at a glowing screen.",
+            "Tom was ten minutes late, and waiting without a phone felt longer than usual. I could not text him to ask where he was. Instead, I watched people walk past the cafe and noticed small details on the old buildings across the street.",
+            "In the evening, I read forty pages of a paper book and went to bed early. My eyes did not feel dry or tired, and I fell asleep in ten minutes.",
+            "On Monday morning, I turned my phone back on. Of course, smartphones are amazing tools, and I am not going to throw mine away. Still, taking one quiet day off helped me see how much time I usually lose to mindless scrolling."
+          ]
+        },
+        {
+          id: 'a2-backup-drive',
+          title: 'The Missing Backup Drive',
+          category: 'Рассказы',
+          level: 'A2',
+          desc: 'Короткий офисный детектив: в пятницу вечером со стола пропал важный диск с резервной копией проекта.',
+          paragraphs: [
+            "At five o'clock on Friday, Maya was ready to go home. She only needed to put one small black hard drive into the office safe. The drive held the backup files for a big design project, and the client needed them on Monday morning.",
+            "Maya looked at her desk, but the drive was not there. She checked under her notebook, inside her bag, and even on the floor. Nothing. Her heart started to beat faster, because the office was already almost empty.",
+            "She walked to the kitchen and asked Ben, the only other person still working. Ben said he saw the drive on her desk at three o'clock, right before the team meeting. He also remembered that a delivery man came in with boxes of paper at four.",
+            "Maya felt worried, but she decided to think calmly. She walked back to the meeting room where they had their afternoon call. On the table, there were only empty coffee cups and a few pens. Then she noticed something near the projector.",
+            "Next to the projector cable sat a small black box—it was her hard drive! Suddenly she remembered everything. During the meeting, she plugged the drive into the room laptop to show a large video file, and then she forgot to take it back to her desk.",
+            "Maya laughed with relief, locked the drive safely inside the metal cabinet, and turned off the office lights. From that Friday on, she always keeps a cloud copy of every important file."
+          ]
+        },
+        {
+          id: 'a2-last-train',
+          title: 'Last Train to the Coast',
+          category: 'Рассказы',
+          level: 'A2',
+          desc: 'Спонтанная поездка к морю на последнем поезде с 5% заряда на телефоне и без брони отеля.',
+          paragraphs: [
+            "After a long, stressful week at work, Sam felt like he needed a change of air. On Friday evening, instead of going straight home, he walked into the main train station and looked at the big departure board.",
+            "The last train to a small town on the coast was leaving in twelve minutes. Sam checked his backpack: he had a warm sweater, a toothbrush, his wallet, and a phone with only five percent battery. It was a crazy idea, so he bought a ticket and jumped on board.",
+            "Ten minutes later, his phone died completely. At first, Sam felt a little nervous because he had no hotel booking and no digital map. He sat by the window, watched the city lights fade away, and listened to the steady sound of the train.",
+            "When he arrived at the coastal station at ten o'clock, the night air smelled like salt and pine trees. Sam asked an old ticket worker where he could find a cheap room. The man smiled and pointed down a quiet street toward a small blue guesthouse.",
+            "The owner of the guesthouse had one empty room left. It was simple, clean, and had a tiny balcony facing the dark sea. Sam paid for the night, plugged in his phone, and fell asleep listening to the waves.",
+            "The next morning, he drank hot coffee on the beach and watched the sunrise. Sometimes, the best trips are the ones you never plan."
+          ]
+        },
+        {
+          id: 'a2-five-minutes',
+          title: 'The Five-Minute Rule',
+          category: 'Технологии',
+          level: 'A2',
+          desc: 'Простой психологический приём, который помогает победить прокрастинацию и взяться за любое сложное дело.',
+          paragraphs: [
+            "We all have tasks that we keep pushing to tomorrow. Maybe it is cleaning your room, studying English, or fixing a boring bug in your code. The longer you wait, the bigger and scarier the task looks in your head.",
+            "Why do we avoid starting? Usually, it is not because we are lazy. It is because our brains see a huge mountain of work and want to protect us from stress. So we open social media or make another cup of tea instead.",
+            "A very simple trick called the 'Five-Minute Rule' can break this habit. Here is how it works: tell yourself that you only have to work on the task for five minutes. After five minutes, you are completely free to stop if you want.",
+            "Five minutes sounds so easy that your brain does not fight it. You open your book, write the first sentence, or study five new words. The magic happens once you start moving.",
+            "In most cases, after five minutes, the hardest part is already over. You are in the flow, and you naturally want to continue for another fifteen or twenty minutes. Even if you really stop after five minutes, you still made real progress.",
+            "Try this rule the next time you feel stuck. You do not need to wait for inspiration or a perfect mood. Just start for five minutes, and let momentum do the rest."
+          ]
+        }
+      ];
+
+      /* =========================================================================
+         2. BUILT-IN A2 OFFLINE DICTIONARY (350+ WORDS COVERING ALL 12 TEXTS)
+         ========================================================================= */
+      const BUILTIN_DICT = {
+        "urgent":"срочный","subject":"тема","expires":"истекает","nervous":"нервный","important":"важный","meeting":"встреча",
+        "access":"доступ","update":"обновить","button":"кнопка","moment":"момент","security":"безопасность","manager":"менеджер",
+        "attackers":"злоумышленники","fear":"страх","speed":"скорость","hurry":"спешить","mistakes":"ошибки","closely":"внимательно",
+        "sender":"отправитель","address":"адрес","support":"поддержка","instead":"вместо","domain":"домен","flag":"флаг / признак",
+        "strange":"странный","random":"случайный","letters":"буквы","type":"печатать","screenshot":"скриншот","warning":"предупреждение",
+        "whole":"весь / целый","lesson":"урок","expensive":"дорогой","software":"программа / ПО","extra":"дополнительный","check":"проверить",
+        "entire":"целый / весь","password":"пароль","remember":"помнить","favorite":"любимый","store":"магазин","already":"уже",
+        "changed":"изменил","explained":"объяснил","happened":"случилось","earlier":"ранее","leak":"утечка","hackers":"хакеры",
+        "stole":"украли","thousands":"тысячи","popular":"популярный","weekend":"выходные","problem":"проблема","block":"заблокировать",
+        "contact":"связаться","different":"разный","tired":"уставший","angry":"злой","mess":"беспорядок / проблема","lazy":"ленивый",
+        "habit":"привычка","creates":"создаёт","unique":"уникальный","master":"главный","turned":"включил","accounts":"аккаунты",
+        "safe":"безопасный","never":"никогда","door":"дверь","sleep":"спать","decided":"решил","laptop":"ноутбук","usually":"обычно",
+        "especially":"особенно","awake":"бодрствующий","connection":"соединение","provider":"провайдер","hallway":"коридор",
+        "router":"роутер","activity":"активность","blinking":"мигающий","quickly":"быстро","downloading":"скачивая","huge":"огромный",
+        "amount":"количество","curious":"любопытный","settings":"настройки","browser":"браузер","connected":"подключённый",
+        "devices":"устройства","item":"пункт / элемент","bottom":"низ","unknown":"неизвестный","almost":"почти","alone":"один",
+        "apartment":"квартира","mistake":"ошибка","default":"по умолчанию","printed":"напечатанный","sticker":"наклейка",
+        "probably":"вероятно","neighbor":"сосед","guessed":"угадал","basic":"базовый","tool":"инструмент","immediately":"немедленно",
+        "blocked":"заблокировал","phrase":"фраза","numbers":"цифры","symbols":"символы","quality":"качество","smiled":"улыбнулся",
+        "month":"месяц","midnight":"полночь","close":"близкий / равный","annoyed":"раздражённый","still":"всё ещё","feeling":"чувство",
+        "answer":"ответ","brains":"мозги","hate":"ненавидеть","unfinished":"незаконченный","stories":"истории","satisfied":"довольный",
+        "easier":"легче","pain":"боль","victory":"победа","worse":"хуже","reaction":"реакция","slower":"медленнее","patience":"терпение",
+        "faster":"быстрее","teammate":"тиммейт / напарник","clearly":"ясно / чётко","fights":"бои / стычки","forget":"забывать",
+        "plan":"план","row":"ряд (подряд)","experienced":"опытный","protect":"защищать","rank":"ранг","stretch":"потянуться",
+        "supposed":"должен / предполагается","fresh":"свежий","mind":"разум","actually":"на самом деле","enjoy":"наслаждаться",
+        "round":"раунд","joined":"присоединились","tournament":"турнир","professional":"профессиональный","practice":"тренироваться",
+        "together":"вместе","goal":"цель","least":"по крайней мере","badly":"плохо","hero":"герой","shouted":"кричал","idea":"идея",
+        "listened":"слушал","break":"перерыв","silence":"тишина","voice":"голос","calmest":"самый спокойный","organized":"организованный",
+        "offered":"предложила","moves":"ходы / действия","argued":"спорил","blamed":"обвинял","behind":"позади","calm":"спокойный",
+        "waited":"ждали","final":"финальный","smart":"умный","trap":"ловушка","middle":"середина","enemy":"вражеский",
+        "exploded":"взорвался","cheers":"крики радости","laughter":"смех","semifinal":"полуфинал","average":"обычный / средний",
+        "beat":"победить","stars":"звёзды","gym":"спортзал","awkward":"неловко","reality":"реальность","cared":"волновало",
+        "busy":"занятой","workouts":"тренировки","between":"между","sets":"подходы","classic":"классический","beginner":"новичок",
+        "lift":"поднимать","heavy":"тяжёлый","weights":"веса","results":"результаты","hurt":"болела","shoulders":"плечи",
+        "sore":"больной / ноющий","quit":"бросить","luckily":"к счастью","trainer":"тренер","advice":"совет","lower":"снизить",
+        "focus":"сосредоточиться","clean":"чистый","technique":"техника","muscles":"мышцы","grow":"расти","slowly":"медленно",
+        "injuries":"травмы","followed":"следовал","noticed":"заметил","interesting":"интересный","weak":"слабый","enough":"достаточно",
+        "protein":"белок","energy":"энергия","longer":"дольше","task":"задача","posture":"осанка","improved":"улучшилась",
+        "mood":"настроение","carrying":"несущий","grocery":"продуктовый","bags":"сумки","steady":"стабильный","steps":"шаги",
+        "crazy":"безумный","alarm":"будильник","rang":"прозвенел","curtains":"шторы","clouds":"облака","rain":"дождь","outside":"снаружи",
+        "warm":"тёплый","soft":"мягкий","edge":"край","skipped":"пропустил","deal":"сделка / договор","shoes":"обувь / кроссовки",
+        "stepped":"шагнул","empty":"пустой","quiet":"тихий","uncomfortable":"некомфортный","legs":"ноги","jacket":"куртка",
+        "wet":"мокрый","breathing":"дыхание","smelled":"пахло","grass":"трава","trees":"деревья","belonged":"принадлежал",
+        "passed":"прошло","usual":"обычный","loop":"круг / маршрут","shower":"душ","proud":"гордый","useful":"полезный",
+        "trick":"приём / трюк","hardest":"самый трудный","simply":"просто","servers":"серверы","however":"однако","modern":"современный",
+        "system":"система","millions":"миллионы","world":"мир","project":"проект","student":"студент","shared":"поделился",
+        "code":"код","developers":"разработчики","improve":"улучшать","anyone":"любой","companies":"компании","reasons":"причины",
+        "install":"установить","machines":"машины","saves":"экономит","stable":"стабильный","crashing":"падая / зависая",
+        "restart":"перезагрузка","light":"лёгкий","flexible":"гибкий","colorful":"красочный","wallpaper":"обои","engineers":"инженеры",
+        "control":"управлять","window":"окно","terminal":"терминал","memory":"память","power":"мощность","kernel":"ядро",
+        "core":"основа / ядро","rockets":"ракеты","basics":"основы","skill":"навык","commands":"команды","understand":"понимать",
+        "experiment":"эксперимент","drawer":"ящик стола","surprisingly":"удивительно","breakfast":"завтрак","reached":"потянулась",
+        "pocket":"карман","news":"новости","messages":"сообщения","screen":"экран","kitchen":"кухня","tasted":"почувствовал вкус",
+        "scrolling":"листая ленту","noon":"полдень","center":"центр","digital":"цифровой","map":"карта","paper":"бумага",
+        "leaving":"уходя","staring":"уставившись","passenger":"пассажир","glowing":"светящийся","waiting":"ожидание","details":"детали",
+        "buildings":"здания","across":"через","street":"улица","pages":"страницы","asleep":"спящий","amazing":"удивительный",
+        "throw":"выбросить","mindless":"бездумный","ready":"готов","drive":"диск / накопитель","safe":"сейф","backup":"резервная копия",
+        "design":"дизайн","client":"клиент","desk":"письменный стол","notebook":"блокнот","floor":"пол","heart":"сердце",
+        "beat":"биться","delivery":"доставка","boxes":"коробки","worried":"встревоженный","calmly":"спокойно","projector":"проектор",
+        "cable":"кабель","suddenly":"внезапно","plugged":"подключила","forgot":"забыла","laughed":"засмеялась","relief":"облегчение",
+        "locked":"заперла","cabinet":"шкафчик","cloud":"облако","stressful":"стрессовый","straight":"прямо","station":"вокзал",
+        "departure":"отправление","board":"табло","coast":"побережье","backpack":"рюкзак","sweater":"свитер","toothbrush":"зубная щётка",
+        "wallet":"кошелёк","battery":"батарея","ticket":"билет","jumped":"запрыгнул","completely":"полностью","booking":"бронирование",
+        "fade":"исчезать / угасать","arrived":"прибыл","salt":"соль","pine":"сосна","cheap":"дешёвый","pointed":"указал",
+        "guesthouse":"гостевой дом","owner":"владелец","tiny":"крошечный","balcony":"балкон","waves":"волны","beach":"пляж",
+        "sunrise":"рассвет","trips":"поездки","pushing":"откладывая","cleaning":"уборка","studying":"изучение","boring":"скучный",
+        "scarier":"страшнее","avoid":"избегать","mountain":"гора","social":"социальный","break":"сломать","sentence":"предложение",
+        "magic":"магия","continue":"продолжать","progress":"прогресс","stuck":"застрявший","inspiration":"вдохновение",
+        "momentum":"инерция / импульс"
+      };
+
+      /* =========================================================================
+         3. STATE & STORAGE
+         ========================================================================= */
+      const LS = {
+        dict: 'lexiread_a2_dict',
+        customTexts: 'lexiread_a2_custom',
+        readIds: 'lexiread_a2_read',
+        transCache: 'lexiread_a2_cache',
+        prefs: 'lexiread_a2_prefs'
+      };
+
+      const loadJSON = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+      const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+      const state = {
+        dict: loadJSON(LS.dict, []),
+        customTexts: loadJSON(LS.customTexts, []),
+        readIds: loadJSON(LS.readIds, []),
+        transCache: loadJSON(LS.transCache, {}),
+        prefs: loadJSON(LS.prefs, { theme: 'dark', fontSize: 18, autoTranslateContext: false }),
+        libCategory: 'Все',
+        dictFilter: 'all',
+        dictSearch: '',
+        reader: { article: null, mode: 'word', sentences: [], selectedWord: null },
+        train: {
+          source: 'learning',
+          size: 5,
+          steps: [],
+          stepIdx: 0,
+          correctCount: 0,
+          totalGraded: 0,
+          mistakesMap: new Map()
+        }
+      };
+
+      /* =========================================================================
+         4. HELPERS (Toast, Speech, Translation with MyMemory API + Cache)
+         ========================================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function speakEN(text) {
+        if (!('speechSynthesis' in window)) return showToast('Озвучка недоступна');
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch {}
+      }
+
+      const escapeHTML = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      const cleanWord = (w) => w.toLowerCase().replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '');
+
+      function getBaseGuess(w) {
+        if (BUILTIN_DICT[w]) return w;
+        if (w.endsWith('ies') && w.length > 4 && BUILTIN_DICT[w.slice(0,-3)+'y']) return w.slice(0,-3)+'y';
+        if (w.endsWith('ing') && w.length > 5) {
+          if (BUILTIN_DICT[w.slice(0,-3)]) return w.slice(0,-3);
+          if (BUILTIN_DICT[w.slice(0,-3)+'e']) return w.slice(0,-3)+'e';
+        }
+        if (w.endsWith('ed') && w.length > 4) {
+          if (BUILTIN_DICT[w.slice(0,-2)]) return w.slice(0,-2);
+          if (BUILTIN_DICT[w.slice(0,-1)]) return w.slice(0,-1);
+        }
+        if (w.endsWith('s') && w.length > 3 && BUILTIN_DICT[w.slice(0,-1)]) return w.slice(0,-1);
+        return null;
+      }
+
+      async function fetchMyMemory(text) {
+        try {
+          const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|ru`);
+          if (res.ok) {
+            const data = await res.json();
+            const t = data?.responseData?.translatedText?.trim();
+            if (t && t.toLowerCase() !== text.toLowerCase()) return t;
+          }
+        } catch {}
+        return null;
+      }
+
+      async function translateWord(raw) {
+        const w = cleanWord(raw);
+        if (!w) return { ru: null, base: null };
+        if (BUILTIN_DICT[w]) return { ru: BUILTIN_DICT[w], base: null };
+        const base = getBaseGuess(w);
+        if (base && BUILTIN_DICT[base]) return { ru: BUILTIN_DICT[base], base };
+        const key = 'w:' + w;
+        if (state.transCache[key]) return { ru: state.transCache[key], base: null };
+        const live = await fetchMyMemory(w);
+        if (live) {
+          state.transCache[key] = live;
+          saveJSON(LS.transCache, state.transCache);
+          return { ru: live, base: null };
+        }
+        return { ru: null, base: null };
+      }
+
+      async function translateSentence(sent) {
+        const clean = sent.trim();
+        if (!clean) return null;
+        const key = 's:' + clean;
+        if (state.transCache[key]) return state.transCache[key];
+        const live = await fetchMyMemory(clean);
+        if (live) {
+          state.transCache[key] = live;
+          saveJSON(LS.transCache, state.transCache);
+          return live;
+        }
+        return null;
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      /* =========================================================================
+         5. THEME & NAVIGATION
+         ========================================================================= */
+      function applyTheme() {
+        const isLight = state.prefs.theme === 'light';
+        document.body.classList.toggle('light', isLight);
+        document.getElementById('themeToggleBtn').textContent = isLight ? '☀️' : '🌙';
+        document.getElementById('themeColorMeta').setAttribute('content', isLight ? '#f2f4f8' : '#0d0f14');
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('view-' + tab).classList.add('active');
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        if (tab === 'dictionary') renderDictionary();
+        if (tab === 'training') renderTrainSetup();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function updateBadges() {
+        const count = state.dict.filter(d => d.status === 'learning').length;
+        const badge = document.getElementById('navDictBadge');
+        badge.style.display = count > 0 ? 'inline-flex' : 'none';
+        badge.textContent = count;
+      }
+
+      /* =========================================================================
+         6. LIBRARY
+         ========================================================================= */
+      function getAllArticles() {
+        return [...state.customTexts, ...BUILTIN_ARTICLES];
+      }
+
+      function renderLibrary() {
+        const grid = document.getElementById('articleGrid');
+        const all = getAllArticles().filter(a => {
+          if (state.libCategory === 'Все') return true;
+          if (state.libCategory === 'Мои тексты') return !!a.custom;
+          return a.category === state.libCategory;
+        });
+
+        if (all.length === 0) {
+          grid.innerHTML = `<div class="empty-state">В этой категории пока нет текстов. Нажми «+ Свой текст», чтобы добавить.</div>`;
+          return;
+        }
+
+        grid.innerHTML = all.map(art => {
+          const isRead = state.readIds.includes(art.id);
+          const words = art.paragraphs.join(' ').split(/\s+/).length;
+          const mins = Math.max(1, Math.round(words / 140));
+          return `
+            <article class="card card-clickable" data-art-id="${art.id}">
+              <div class="article-meta">
+                <span class="tag">${escapeHTML(art.category)}</span>
+                <span class="tag level">${escapeHTML(art.level || 'A2')}</span>
+                ${art.custom ? '<span class="tag custom">Свой</span>' : ''}
+                ${isRead ? '<span class="tag read">✓ Прочитано</span>' : ''}
+              </div>
+              <h3 class="article-title">${escapeHTML(art.title)}</h3>
+              <p class="article-desc">${escapeHTML(art.desc || art.paragraphs[0].slice(0, 115) + '...')}</p>
+              <div class="article-footer">
+                <span>~${words} слов · ${mins} мин</span>
+                ${art.custom ? `<button class="inline-action-btn del-art-btn" data-del="${art.id}" style="color:var(--red);">Удалить</button>` : '<span>Читать →</span>'}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-art-id]').forEach(card => {
+          card.addEventListener('click', (e) => {
+            const del = e.target.closest('.del-art-btn');
+            if (del) {
+              e.stopPropagation();
+              state.customTexts = state.customTexts.filter(t => t.id !== del.dataset.del);
+              saveJSON(LS.customTexts, state.customTexts);
+              renderLibrary();
+              showToast('Текст удалён');
+              return;
+            }
+            const art = getAllArticles().find(a => a.id === card.dataset.artId);
+            if (art) openReader(art);
+          });
+        });
+      }
+
+      /* =========================================================================
+         7. READER (WORD MODE & SENTENCE MODE)
+         ========================================================================= */
+      function splitSentences(para) {
+        const m = para.match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g);
+        return m ? m.map(s => s.trim()).filter(Boolean) : [para];
+      }
+
+      function tokenizeSentence(sent, sidx) {
+        const savedSet = new Set(state.dict.map(d => d.en.toLowerCase()));
+        const parts = sent.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*|[^A-Za-z]+/g) || [sent];
+        return parts.map(p => {
+          if (/^[A-Za-z]/.test(p)) {
+            const cls = savedSet.has(cleanWord(p)) ? ' word-saved' : '';
+            return `<span class="word-token${cls}" data-word="${escapeHTML(p)}" data-sidx="${sidx}">${escapeHTML(p)}</span>`;
+          }
+          return escapeHTML(p);
+        }).join('');
+      }
+
+      function openReader(art) {
+        state.reader.article = art;
+        state.reader.sentences = [];
+        document.getElementById('readerTitle').textContent = art.title;
+        document.getElementById('readerMeta').innerHTML = `<span class="tag">${escapeHTML(art.category)}</span><span class="tag level">${escapeHTML(art.level || 'A2')}</span>`;
+
+        const body = document.getElementById('readerBody');
+        body.style.setProperty('--reader-font-size', state.prefs.fontSize + 'px');
+
+        let idx = 0;
+        body.innerHTML = art.paragraphs.map(p => {
+          const sents = splitSentences(p);
+          return `<p class="reader-paragraph">${sents.map(s => {
+            const i = idx++;
+            state.reader.sentences.push(s);
+            return `<span class="sentence-span" data-sidx="${i}">${tokenizeSentence(s, i)}</span><span class="inline-trans-slot" data-slot="${i}"></span> `;
+          }).join('')}</p>`;
+        }).join('');
+
+        updateHeaderReadBtn();
+        setReaderMode(state.reader.mode);
+        document.getElementById('readerOverlay').classList.add('open');
+        document.getElementById('readerScroll').scrollTop = 0;
+      }
+
+      function setReaderMode(mode) {
+        state.reader.mode = mode;
+        const body = document.getElementById('readerBody');
+        body.classList.toggle('mode-word', mode === 'word');
+        body.classList.toggle('mode-sentence', mode === 'sentence');
+        document.querySelectorAll('#readerModeToggle .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.rmode === mode));
+        document.getElementById('readerModeBanner').innerHTML = mode === 'word'
+          ? 'Режим <b>Слово</b>: нажми на любое слово для перевода, озвучки и контекста'
+          : 'Режим <b>Предложение</b>: нажми на любое предложение — перевод раскроется прямо под ним';
+      }
+
+      function updateHeaderReadBtn() {
+        const btn = document.getElementById('headerReadBtn');
+        const isRead = state.reader.article && state.readIds.includes(state.reader.article.id);
+        btn.classList.toggle('success', isRead);
+        btn.textContent = isRead ? '✓ Прочитано' : '✓';
+      }
+
+      async function toggleInlineSentence(sidx) {
+        const slot = document.querySelector(`.inline-trans-slot[data-slot="${sidx}"]`);
+        const span = document.querySelector(`.sentence-span[data-sidx="${sidx}"]`);
+        if (!slot || !span) return;
+        if (slot.innerHTML.trim()) {
+          slot.innerHTML = '';
+          span.classList.remove('sentence-active');
+          return;
+        }
+        const sent = state.reader.sentences[sidx];
+        span.classList.add('sentence-active');
+        slot.innerHTML = `
+          <span class="inline-trans-box">
+            <span class="inline-trans-header">
+              <span style="font-size:11px; font-weight:800; color:var(--accent); text-transform:uppercase;">Перевод предложения</span>
+              <span style="display:flex; gap:6px;">
+                <button class="inline-action-btn" data-inline-speak="${sidx}">🔊 Слушать</button>
+                <button class="inline-action-btn" data-inline-close="${sidx}">✕</button>
+              </span>
+            </span>
+            <span id="inTrans-${sidx}"><span class="spinner"></span>Перевод...</span>
+          </span>
+        `;
+        const tr = await translateSentence(sent);
+        const el = document.getElementById(`inTrans-${sidx}`);
+        if (el) el.textContent = tr || 'Нет сети для перевода предложения.';
+      }
+
+      /* =========================================================================
+         8. WORD & CONTEXT BOTTOM SHEET
+         ========================================================================= */
+      async function openWordSheet(rawWord, sidx) {
+        const clean = cleanWord(rawWord);
+        if (!clean) return;
+        const sent = state.reader.sentences[sidx] || '';
+        state.reader.selectedWord = { clean, ru: '', sentence: sent };
+
+        document.getElementById('sheetWordEn').textContent = clean;
+        document.getElementById('sheetWordBase').textContent = '';
+        document.getElementById('sheetWordRu').innerHTML = '<span class="spinner"></span>Перевод...';
+
+        const rx = new RegExp(`\\b(${rawWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i');
+        document.getElementById('sheetContextEn').innerHTML = escapeHTML(sent).replace(rx, '<mark>$1</mark>');
+
+        const ctxRu = document.getElementById('sheetContextRu');
+        const ctxBtn = document.getElementById('sheetTranslateSentenceBtn');
+        ctxRu.style.display = 'none';
+        ctxBtn.style.display = 'inline-flex';
+        document.getElementById('autoTransSwitch').classList.toggle('on', !!state.prefs.autoTranslateContext);
+
+        updateSheetSaveBtn();
+        document.getElementById('wordSheetBackdrop').classList.add('open');
+
+        const res = await translateWord(clean);
+        if (state.reader.selectedWord?.clean === clean) {
+          if (res.base) document.getElementById('sheetWordBase').textContent = `Начальная форма: ${res.base}`;
+          state.reader.selectedWord.ru = res.ru || '';
+          document.getElementById('sheetWordRu').textContent = res.ru || 'Нет сети для перевода';
+        }
+
+        if (state.prefs.autoTranslateContext || state.transCache['s:' + sent.trim()]) {
+          translateSheetSentence();
+        }
+      }
+
+      async function translateSheetSentence() {
+        const sw = state.reader.selectedWord;
+        if (!sw) return;
+        const box = document.getElementById('sheetContextRu');
+        document.getElementById('sheetTranslateSentenceBtn').style.display = 'none';
+        box.style.display = 'block';
+        box.innerHTML = '<span class="spinner"></span>Переводим предложение...';
+        const tr = await translateSentence(sw.sentence);
+        box.textContent = tr || 'Нет сети для перевода предложения.';
+      }
+
+      function updateSheetSaveBtn() {
+        const btn = document.getElementById('sheetSaveWordBtn');
+        const sw = state.reader.selectedWord;
+        if (!sw) return;
+        const exists = state.dict.some(d => d.en.toLowerCase() === sw.clean);
+        btn.textContent = exists ? '✓ В словаре' : '+ В словарь';
+        btn.classList.toggle('success', exists);
+      }
+
+      function addWordToDict(en, ru, context = '') {
+        const clean = cleanWord(en);
+        if (!clean) return false;
+        if (state.dict.some(d => d.en.toLowerCase() === clean)) return false;
+        state.dict.unshift({
+          id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          en: clean,
+          ru: ru || 'перевод',
+          context,
+          mastery: 0,
+          status: 'learning',
+          addedAt: Date.now()
+        });
+        saveJSON(LS.dict, state.dict);
+        updateBadges();
+        return true;
+      }
+
+      // Переключение сохранения текущего выбранного слова в личный словарь
+      function toggleSaveSelectedWord() {
+        const sw = state.reader.selectedWord;
+        if (!sw) return;
+        const idx = state.dict.findIndex(d => d.en.toLowerCase() === sw.clean);
+        if (idx >= 0) {
+          state.dict.splice(idx, 1);
+          saveJSON(LS.dict, state.dict);
+          updateBadges();
+          showToast('Удалено из словаря');
+        } else {
+          addWordToDict(sw.clean, sw.ru, sw.sentence);
+          showToast('Добавлено в словарь');
+        }
+        updateSheetSaveBtn();
+        document.querySelectorAll('.word-token').forEach(el => {
+          if (cleanWord(el.dataset.word) === sw.clean) el.classList.toggle('word-saved', idx < 0);
+        });
+      }
+
+      /* =========================================================================
+         9. PERSONAL DICTIONARY
+         ========================================================================= */
+      function renderDictionary() {
+        const list = document.getElementById('dictList');
+        const q = state.dictSearch.trim().toLowerCase();
+        const items = state.dict.filter(d => {
+          if (state.dictFilter !== 'all' && d.status !== state.dictFilter) return false;
+          if (q && !d.en.toLowerCase().includes(q) && !d.ru.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('dictSubtitle').textContent = `${state.dict.length} слов сохранено`;
+        if (items.length === 0) {
+          list.innerHTML = `<div class="empty-state">Словарь пуст. Читай тексты A2 и нажимай на слова, чтобы сохранять их сюда.</div>`;
+          return;
+        }
+
+        list.innerHTML = items.map(item => {
+          const dots = [0, 1, 2].map(i => `<span class="dot ${i < item.mastery ? 'filled' : ''}"></span>`).join('');
+          return `
+            <div class="card dict-item">
+              <div class="dict-item-top">
+                <div>
+                  <div class="dict-word">${escapeHTML(item.en)}</div>
+                  <div class="dict-trans">${escapeHTML(item.ru)}</div>
+                </div>
+                <button class="icon-btn dict-speak" data-en="${escapeHTML(item.en)}">🔊</button>
+              </div>
+              ${item.context ? `<div class="dict-context">«${escapeHTML(item.context)}»</div>` : ''}
+              <div class="dict-item-bottom">
+                <div class="mastery-dots">${dots} <span>${item.mastery}/3</span></div>
+                <div style="display:flex; gap:6px;">
+                  <button class="inline-action-btn dict-toggle" data-id="${item.id}" style="${item.status === 'learned' ? 'color:var(--green);' : ''}">
+                    ${item.status === 'learned' ? '✓ Выучено' : 'Учу'}
+                  </button>
+                  <button class="inline-action-btn dict-del" data-id="${item.id}" style="color:var(--red);">Удалить</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.dict-speak').forEach(b => b.addEventListener('click', () => speakEN(b.dataset.en)));
+        list.querySelectorAll('.dict-toggle').forEach(b => b.addEventListener('click', () => {
+          const it = state.dict.find(d => d.id === b.dataset.id);
+          if (!it) return;
+          it.status = it.status === 'learned' ? 'learning' : 'learned';
+          if (it.status === 'learned') it.mastery = 3;
+          saveJSON(LS.dict, state.dict);
+          updateBadges();
+          renderDictionary();
+        }));
+        list.querySelectorAll('.dict-del').forEach(b => b.addEventListener('click', () => {
+          state.dict = state.dict.filter(d => d.id !== b.dataset.id);
+          saveJSON(LS.dict, state.dict);
+          updateBadges();
+          renderDictionary();
+          showToast('Слово удалено');
+        }));
+      }
+
+      /* =========================================================================
+         10. UNIFIED "ЗАЛП" TRAINING (NO TIMER!)
+         ========================================================================= */
+      function getBuiltinPool() {
+        return Object.entries(BUILTIN_DICT).map(([en, ru], i) => ({
+          id: 'bi_' + i, en, ru, context: '', builtin: true
+        }));
+      }
+
+      function getPoolBySource(src) {
+        if (src === 'learning') return state.dict.filter(d => d.status === 'learning');
+        if (src === 'all') return [...state.dict];
+        return getBuiltinPool();
+      }
+
+      function renderTrainSetup() {
+        document.getElementById('trainSetup').style.display = 'block';
+        document.getElementById('trainArena').classList.remove('active');
+        document.getElementById('trainArena').innerHTML = '';
+
+        const learningN = state.dict.filter(d => d.status === 'learning').length;
+        const allN = state.dict.length;
+        document.getElementById('srcCountLearning').textContent = learningN;
+        document.getElementById('srcCountAll').textContent = allN;
+        document.getElementById('srcCountBuiltin').textContent = Object.keys(BUILTIN_DICT).length;
+
+        if (state.train.source === 'learning' && learningN === 0) {
+          state.train.source = allN > 0 ? 'all' : 'builtin';
+        }
+
+        document.querySelectorAll('#sourceSelector .choice-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.source === state.train.source);
+        });
+        document.querySelectorAll('#sizeSelector .choice-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.size) === state.train.size);
+        });
+      }
+
+      function updateMastery(wordObj, isCorrect) {
+        if (wordObj.builtin) return;
+        const it = state.dict.find(d => d.id === wordObj.id);
+        if (!it) return;
+        if (isCorrect) {
+          it.mastery = Math.min(3, (it.mastery || 0) + 1);
+          if (it.mastery >= 3) it.status = 'learned';
+        } else {
+          it.mastery = Math.max(0, (it.mastery || 0) - 1);
+          it.status = 'learning';
+        }
+        saveJSON(LS.dict, state.dict);
+        updateBadges();
+      }
+
+      function buildBurstSteps(batch) {
+        const steps = [];
+        // 1. Quick 3D Flashcards
+        batch.forEach(w => steps.push({ type: 'card', word: w }));
+        // 2. EN -> RU Quiz
+        shuffle(batch).forEach(w => steps.push({ type: 'en2ru', word: w }));
+        // 3. Match Pairs (chunks of 4-5, no timer)
+        const shuffledMatch = shuffle(batch);
+        const chunkSize = batch.length <= 5 ? batch.length : (batch.length <= 8 ? 4 : 5);
+        for (let i = 0; i < shuffledMatch.length; i += chunkSize) {
+          const chunk = shuffledMatch.slice(i, i + chunkSize);
+          if (chunk.length >= 2) steps.push({ type: 'match', pairs: chunk });
+        }
+        // 4. RU -> EN Quiz
+        shuffle(batch).forEach(w => steps.push({ type: 'ru2en', word: w }));
+        // 5. Write
+        shuffle(batch).forEach(w => steps.push({ type: 'write', word: w }));
+        return steps;
+      }
+
+      function startBurst(customBatch = null) {
+        const pool = customBatch || getPoolBySource(state.train.source);
+        if (pool.length === 0) {
+          showToast('Нет слов в выбранном источнике. Выбери «База текстов A2».');
+          return;
+        }
+        const batch = customBatch ? shuffle(customBatch) : shuffle(pool).slice(0, state.train.size);
+        state.train.steps = buildBurstSteps(batch);
+        state.train.stepIdx = 0;
+        state.train.correctCount = 0;
+        state.train.totalGraded = 0;
+        state.train.mistakesMap = new Map();
+
+        document.getElementById('trainSetup').style.display = 'none';
+        document.getElementById('trainArena').classList.add('active');
+        renderCurrentStep();
+      }
+
+      function getDistractors(current, count = 3) {
+        const combined = [...state.dict, ...getBuiltinPool()];
+        const unique = [];
+        const seen = new Set([current.en.toLowerCase()]);
+        for (const w of shuffle(combined)) {
+          const k = w.en.toLowerCase();
+          if (!seen.has(k) && w.ru !== current.ru) {
+            seen.add(k);
+            unique.push(w);
+            if (unique.length >= count) break;
+          }
+        }
+        return unique;
+      }
+
+      function renderSaveInlineBtn(word) {
+        if (!word.builtin) return '';
+        const exists = state.dict.some(d => d.en.toLowerCase() === word.en.toLowerCase());
+        return `<button class="inline-action-btn" id="stepSaveWordBtn" style="${exists ? 'color:var(--green);' : ''}">${exists ? '✓ В словаре' : '+ В словарь'}</button>`;
+      }
+
+      function bindStepSaveBtn(word) {
+        const btn = document.getElementById('stepSaveWordBtn');
+        if (!btn) return;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (addWordToDict(word.en, word.ru, word.context)) {
+            btn.textContent = '✓ В словаре';
+            btn.style.color = 'var(--green)';
+            showToast('Добавлено в словарь');
+          }
+        });
+      }
+
+      function renderCurrentStep() {
+        const { steps, stepIdx } = state.train;
+        if (stepIdx >= steps.length) return renderBurstSummary();
+
+        const step = steps[stepIdx];
+        const pct = Math.round((stepIdx / steps.length) * 100);
+        const phaseNames = {
+          card: 'Этап 1 · Карточка',
+          en2ru: 'Этап 2 · Тест EN → RU',
+          match: 'Этап 3 · Подбор пар',
+          ru2en: 'Этап 4 · Тест RU → EN',
+          write: 'Этап 5 · Письмо'
+        };
+
+        const headerHTML = `
+          <div class="train-top">
+            <button class="mini-btn" id="exitBurstBtn">✕ Выход</button>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+            <span style="font-size:13px; font-weight:700; color:var(--text-secondary);">Шаг ${stepIdx + 1}/${steps.length}</span>
+          </div>
+          <div class="phase-bar">
+            <span class="tag">${phaseNames[step.type]}</span>
+            ${step.word ? renderSaveInlineBtn(step.word) : ''}
+          </div>
+        `;
+
+        const arena = document.getElementById('trainArena');
+
+        if (step.type === 'card') {
+          const w = step.word;
+          arena.innerHTML = headerHTML + `
+            <div class="flashcard-scene" id="fcScene">
+              <div class="flashcard-inner" id="fcInner">
+                <div class="flashcard-face">
+                  <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Нажми, чтобы перевернуть</div>
+                  <div class="quiz-word">${escapeHTML(w.en)}</div>
+                  <button class="inline-action-btn" id="fcSpeak" style="margin-top:8px;">🔊 Озвучить</button>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:8px;">ПЕРЕВОД</div>
+                  <div style="font-size:24px; font-weight:800; margin-bottom:10px;">${escapeHTML(w.ru)}</div>
+                  ${w.context ? `<div style="font-size:13px; color:var(--text-secondary);">«${escapeHTML(w.context)}»</div>` : ''}
+                </div>
+              </div>
+            </div>
+            <button class="pill-btn" id="fcNextBtn" style="width:100%; height:48px; font-size:16px;">Дальше →</button>
+          `;
+          document.getElementById('exitBurstBtn').addEventListener('click', renderTrainSetup);
+          bindStepSaveBtn(w);
+          document.getElementById('fcSpeak').addEventListener('click', (e) => { e.stopPropagation(); speakEN(w.en); });
+          document.getElementById('fcScene').addEventListener('click', () => document.getElementById('fcInner').classList.toggle('flipped'));
+          document.getElementById('fcNextBtn').addEventListener('click', () => { state.train.stepIdx++; renderCurrentStep(); });
+        }
+
+        else if (step.type === 'en2ru' || step.type === 'ru2en') {
+          const w = step.word;
+          const isEn2Ru = step.type === 'en2ru';
+          const options = shuffle([w, ...getDistractors(w, 3)]);
+          arena.innerHTML = headerHTML + `
+            <div class="card quiz-prompt-card">
+              <div class="quiz-word">${escapeHTML(isEn2Ru ? w.en : w.ru)}</div>
+              ${isEn2Ru ? `<button class="inline-action-btn" id="qSpeak">🔊 Озвучить</button>` : ''}
+            </div>
+            <div class="quiz-options">
+              ${options.map((o, i) => `<button class="quiz-opt" data-i="${i}">${escapeHTML(isEn2Ru ? o.ru : o.en)}</button>`).join('')}
+            </div>
+          `;
+          document.getElementById('exitBurstBtn').addEventListener('click', renderTrainSetup);
+          bindStepSaveBtn(w);
+          const qSpeak = document.getElementById('qSpeak');
+          if (qSpeak) qSpeak.addEventListener('click', () => speakEN(w.en));
+
+          let locked = false;
+          arena.querySelectorAll('.quiz-opt').forEach((btn, i) => {
+            btn.addEventListener('click', () => {
+              if (locked) return;
+              locked = true;
+              state.train.totalGraded++;
+              if (options[i].en === w.en) {
+                btn.classList.add('correct');
+                state.train.correctCount++;
+                updateMastery(w, true);
+              } else {
+                btn.classList.add('wrong');
+                state.train.mistakesMap.set(w.en, w);
+                updateMastery(w, false);
+                const cIdx = options.findIndex(o => o.en === w.en);
+                arena.querySelectorAll('.quiz-opt')[cIdx].classList.add('correct');
+              }
+              setTimeout(() => { state.train.stepIdx++; renderCurrentStep(); }, 780);
+            });
+          });
+        }
+
+        else if (step.type === 'match') {
+          const pairs = step.pairs;
+          const leftCol = shuffle(pairs.map(p => ({ id: p.en, text: p.en })));
+          const rightCol = shuffle(pairs.map(p => ({ id: p.en, text: p.ru })));
+          let selLeft = null;
+          let selRight = null;
+          let matched = 0;
+
+          arena.innerHTML = headerHTML + `
+            <div style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">Соедини английское слово слева с его переводом справа:</div>
+            <div class="match-columns">
+              <div class="match-col" id="mLeft">${leftCol.map((t, i) => `<button class="match-tile" data-side="L" data-i="${i}">${escapeHTML(t.text)}</button>`).join('')}</div>
+              <div class="match-col" id="mRight">${rightCol.map((t, i) => `<button class="match-tile" data-side="R" data-i="${i}">${escapeHTML(t.text)}</button>`).join('')}</div>
+            </div>
+          `;
+          document.getElementById('exitBurstBtn').addEventListener('click', renderTrainSetup);
+
+          const checkPair = () => {
+            if (selLeft === null || selRight === null) return;
+            const lBtn = arena.querySelector(`[data-side="L"][data-i="${selLeft}"]`);
+            const rBtn = arena.querySelector(`[data-side="R"][data-i="${selRight}"]`);
+            const lObj = leftCol[selLeft];
+            const rObj = rightCol[selRight];
+            state.train.totalGraded++;
+
+            if (lObj.id === rObj.id) {
+              lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+              lBtn.classList.add('matched'); rBtn.classList.add('matched');
+              state.train.correctCount++;
+              matched++;
+              const wObj = pairs.find(p => p.en === lObj.id);
+              if (wObj) updateMastery(wObj, true);
+              selLeft = null; selRight = null;
+              if (matched === pairs.length) {
+                setTimeout(() => { state.train.stepIdx++; renderCurrentStep(); }, 550);
+              }
+            } else {
+              lBtn.classList.remove('selected'); rBtn.classList.remove('selected');
+              lBtn.classList.add('error'); rBtn.classList.add('error');
+              const wObj = pairs.find(p => p.en === lObj.id);
+              if (wObj) state.train.mistakesMap.set(wObj.en, wObj);
+              selLeft = null; selRight = null;
+              setTimeout(() => { lBtn.classList.remove('error'); rBtn.classList.remove('error'); }, 320);
+            }
+          };
+
+          arena.querySelectorAll('.match-tile').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (btn.classList.contains('matched')) return;
+              const side = btn.dataset.side;
+              const idx = Number(btn.dataset.i);
+              arena.querySelectorAll(`[data-side="${side}"]`).forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              if (side === 'L') selLeft = idx; else selRight = idx;
+              checkPair();
+            });
+          });
+        }
+
+        else if (step.type === 'write') {
+          const w = step.word;
+          let hintLen = 0;
+          arena.innerHTML = headerHTML + `
+            <div class="card quiz-prompt-card">
+              <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Напиши по-английски</div>
+              <div class="quiz-word" style="font-size:24px;">${escapeHTML(w.ru)}</div>
+              ${w.context ? `<div style="font-size:13px; color:var(--text-secondary); margin-top:6px;">«${escapeHTML(w.context.replace(new RegExp(w.en, 'gi'), '_____'))}»</div>` : ''}
+              <div id="wHint" style="font-size:15px; color:var(--accent); font-weight:800; min-height:22px; margin-top:8px; letter-spacing:1px;"></div>
+            </div>
+            <div class="field">
+              <input type="text" id="wInput" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Введи английское слово..." />
+            </div>
+            <div id="wFeedback" style="min-height:24px; font-weight:800; text-align:center; margin-bottom:10px;"></div>
+            <div style="display:flex; gap:8px;">
+              <button class="pill-btn secondary" id="wHintBtn" style="height:46px;">💡 Подсказка</button>
+              <button class="pill-btn danger" id="wSkipBtn" style="height:46px;">Не помню</button>
+              <button class="pill-btn" id="wCheckBtn" style="flex:1; height:46px;">Проверить</button>
+            </div>
+          `;
+          document.getElementById('exitBurstBtn').addEventListener('click', renderTrainSetup);
+          bindStepSaveBtn(w);
+          const inp = document.getElementById('wInput');
+          inp.focus();
+
+          document.getElementById('wHintBtn').addEventListener('click', () => {
+            hintLen = Math.min(w.en.length, hintLen + 1);
+            document.getElementById('wHint').textContent = w.en.slice(0, hintLen) + '•'.repeat(w.en.length - hintLen);
+            inp.focus();
+          });
+
+          let done = false;
+          const finishWrite = (forceWrong = false) => {
+            if (done) return;
+            done = true;
+            state.train.totalGraded++;
+            const val = inp.value.trim().toLowerCase();
+            const fb = document.getElementById('wFeedback');
+            if (!forceWrong && val === w.en.toLowerCase()) {
+              fb.style.color = 'var(--green)';
+              fb.textContent = '✓ Верно!';
+              state.train.correctCount++;
+              updateMastery(w, true);
+            } else {
+              fb.style.color = 'var(--red)';
+              fb.textContent = `Правильно: ${w.en}`;
+              state.train.mistakesMap.set(w.en, w);
+              updateMastery(w, false);
+            }
+            setTimeout(() => { state.train.stepIdx++; renderCurrentStep(); }, 1050);
+          };
+
+          document.getElementById('wCheckBtn').addEventListener('click', () => finishWrite(false));
+          document.getElementById('wSkipBtn').addEventListener('click', () => finishWrite(true));
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') finishWrite(false); });
+        }
+      }
+
+      function renderBurstSummary() {
+        const { correctCount, totalGraded, mistakesMap, steps } = state.train;
+        const acc = Math.round((correctCount / Math.max(1, totalGraded)) * 100);
+        const mistakes = Array.from(mistakesMap.values());
+
+        document.getElementById('trainArena').innerHTML = `
+          <div class="card" style="text-align:center; padding:26px 18px;">
+            <div style="font-size:44px; margin-bottom:8px;">${acc >= 80 ? '🎉' : '💪'}</div>
+            <h2 style="margin:0 0 6px; font-size:22px;">Залп завершён!</h2>
+            <div style="font-size:15px; color:var(--text-secondary); margin-bottom:6px;">Выполнено шагов: ${steps.length}</div>
+            <div style="font-size:18px; color:var(--accent); font-weight:800; margin-bottom:16px;">Точность: ${acc}%</div>
+            ${mistakes.length > 0 ? `
+              <div style="text-align:left; background:var(--bg-input); border-radius:14px; padding:12px; margin-bottom:16px;">
+                <div style="font-size:12px; font-weight:800; color:var(--red); margin-bottom:6px;">Слова с ошибками (${mistakes.length}):</div>
+                ${mistakes.map(m => `<div style="font-size:14px; margin-bottom:4px;"><b>${escapeHTML(m.en)}</b> — ${escapeHTML(m.ru)}</div>`).join('')}
+              </div>
+            ` : `<div style="color:var(--green); font-weight:700; margin-bottom:16px;">Отлично! Ни одной ошибки.</div>`}
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${mistakes.length > 0 ? `<button class="pill-btn" id="retryMistakesBtn" style="width:100%; height:46px;">Повторить ошибки (${mistakes.length})</button>` : ''}
+              <button class="pill-btn secondary" id="newBurstBtn" style="width:100%; height:46px;">Новая тренировка</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('newBurstBtn').addEventListener('click', renderTrainSetup);
+        const retryBtn = document.getElementById('retryMistakesBtn');
+        if (retryBtn) retryBtn.addEventListener('click', () => startBurst(mistakes));
+      }
+
+      /* =========================================================================
+         11. EVENTS & INIT
+         ========================================================================= */
+      function bindEvents() {
+        document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          state.prefs.theme = state.prefs.theme === 'dark' ? 'light' : 'dark';
+          saveJSON(LS.prefs, state.prefs);
+          applyTheme();
+        });
+
+        // Library category filters
+        document.querySelectorAll('#libCategoryPills .filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.libCategory = btn.dataset.cat;
+            document.querySelectorAll('#libCategoryPills .filter-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderLibrary();
+          });
+        });
+
+        // Modals
+        document.getElementById('openCustomTextBtn').addEventListener('click', () => document.getElementById('customTextModal').classList.add('open'));
+        document.getElementById('openAddWordBtn').addEventListener('click', () => document.getElementById('addWordModal').classList.add('open'));
+        document.getElementById('settingsBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.add('open'));
+        document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.closeModal).classList.remove('open')));
+        document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+        // Save custom text
+        document.getElementById('saveCustomTextBtn').addEventListener('click', () => {
+          const title = document.getElementById('ctTitle').value.trim();
+          const category = document.getElementById('ctCategory').value;
+          const body = document.getElementById('ctBody').value.trim();
+          if (!title || !body) return showToast('Заполни заголовок и текст');
+          const paragraphs = body.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+          state.customTexts.unshift({
+            id: 'custom_' + Date.now(), title, category, level: 'A2',
+            desc: paragraphs[0].slice(0, 115) + '...', paragraphs, custom: true
+          });
+          saveJSON(LS.customTexts, state.customTexts);
+          document.getElementById('ctTitle').value = '';
+          document.getElementById('ctBody').value = '';
+          document.getElementById('customTextModal').classList.remove('open');
+          renderLibrary();
+          showToast('Текст добавлен');
+        });
+
+        // Save manual word
+        document.getElementById('saveManualWordBtn').addEventListener('click', () => {
+          const en = document.getElementById('awEn').value.trim();
+          const ru = document.getElementById('awRu').value.trim();
+          const ctx = document.getElementById('awContext').value.trim();
+          if (!en || !ru) return showToast('Введи слово и перевод');
+          if (addWordToDict(en, ru, ctx)) {
+            document.getElementById('awEn').value = '';
+            document.getElementById('awRu').value = '';
+            document.getElementById('awContext').value = '';
+            document.getElementById('addWordModal').classList.remove('open');
+            renderDictionary();
+            showToast('Слово добавлено');
+          } else {
+            showToast('Это слово уже есть в словаре');
+          }
+        });
+
+        // Dictionary search & filters
+        document.getElementById('dictSearch').addEventListener('input', (e) => { state.dictSearch = e.target.value; renderDictionary(); });
+        document.querySelectorAll('#dictFilters .filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.dictFilter = btn.dataset.filter;
+            document.querySelectorAll('#dictFilters .filter-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderDictionary();
+          });
+        });
+
+        // Reader controls
+        document.getElementById('closeReaderBtn').addEventListener('click', () => {
+          document.getElementById('readerOverlay').classList.remove('open');
+          renderLibrary();
+        });
+        document.querySelectorAll('#readerModeToggle .seg-btn').forEach(b => b.addEventListener('click', () => setReaderMode(b.dataset.rmode)));
+        document.getElementById('fontDecBtn').addEventListener('click', () => {
+          state.prefs.fontSize = Math.max(14, state.prefs.fontSize - 2);
+          saveJSON(LS.prefs, state.prefs);
+          document.getElementById('readerBody').style.setProperty('--reader-font-size', state.prefs.fontSize + 'px');
+        });
+        document.getElementById('fontIncBtn').addEventListener('click', () => {
+          state.prefs.fontSize = Math.min(26, state.prefs.fontSize + 2);
+          saveJSON(LS.prefs, state.prefs);
+          document.getElementById('readerBody').style.setProperty('--reader-font-size', state.prefs.fontSize + 'px');
+        });
+        document.getElementById('headerReadBtn').addEventListener('click', () => {
+          if (!state.reader.article) return;
+          const id = state.reader.article.id;
+          const i = state.readIds.indexOf(id);
+          if (i >= 0) state.readIds.splice(i, 1); else state.readIds.push(id);
+          saveJSON(LS.readIds, state.readIds);
+          updateHeaderReadBtn();
+        });
+
+        document.getElementById('readerBody').addEventListener('click', (e) => {
+          const spk = e.target.closest('[data-inline-speak]');
+          if (spk) return speakEN(state.reader.sentences[Number(spk.dataset.inlineSpeak)]);
+          const cls = e.target.closest('[data-inline-close]');
+          if (cls) return toggleInlineSentence(Number(cls.dataset.inlineClose));
+
+          if (state.reader.mode === 'sentence') {
+            const s = e.target.closest('.sentence-span');
+            if (s) toggleInlineSentence(Number(s.dataset.sidx));
+          } else {
+            const w = e.target.closest('.word-token');
+            if (w) {
+              document.querySelectorAll('.word-token.word-selected').forEach(el => el.classList.remove('word-selected'));
+              w.classList.add('word-selected');
+              openWordSheet(w.dataset.word, Number(w.dataset.sidx));
+            }
+          }
+        });
+
+        // Word Sheet
+        document.getElementById('wordSheetBackdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'wordSheetBackdrop') document.getElementById('wordSheetBackdrop').classList.remove('open');
+        });
+        document.getElementById('sheetCloseBtn').addEventListener('click', () => document.getElementById('wordSheetBackdrop').classList.remove('open'));
+        document.getElementById('sheetSpeakWordBtn').addEventListener('click', () => state.reader.selectedWord && speakEN(state.reader.selectedWord.clean));
+        document.getElementById('sheetSpeakSentenceBtn').addEventListener('click', () => state.reader.selectedWord && speakEN(state.reader.selectedWord.sentence));
+        document.getElementById('sheetTranslateSentenceBtn').addEventListener('click', translateSheetSentence);
+        document.getElementById('autoTransSwitchWrap').addEventListener('click', () => {
+          state.prefs.autoTranslateContext = !state.prefs.autoTranslateContext;
+          saveJSON(LS.prefs, state.prefs);
+          document.getElementById('autoTransSwitch').classList.toggle('on', state.prefs.autoTranslateContext);
+          if (state.prefs.autoTranslateContext) translateSheetSentence();
+        });
+        document.getElementById('sheetSaveWordBtn').addEventListener('click', toggleSaveSelectedWord);
+
+        // Training setup
+        document.querySelectorAll('#sourceSelector .choice-btn').forEach(b => b.addEventListener('click', () => {
+          state.train.source = b.dataset.source;
+          document.querySelectorAll('#sourceSelector .choice-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+        }));
+        document.querySelectorAll('#sizeSelector .choice-btn').forEach(b => b.addEventListener('click', () => {
+          state.train.size = Number(b.dataset.size);
+          document.querySelectorAll('#sizeSelector .choice-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+        }));
+        document.getElementById('startBurstBtn').addEventListener('click', () => startBurst());
+
+        // Settings Export/Import
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ dict: state.dict, customTexts: state.customTexts, readIds: state.readIds }, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'lexiread-a2-backup.json';
+          a.click();
+          showToast('Бэкап скачан');
+        });
+        document.getElementById('importJsonBtn').addEventListener('click', () => document.getElementById('importFileInput').click());
+        document.getElementById('importFileInput').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const d = JSON.parse(r.result);
+              if (Array.isArray(d.dict)) state.dict = d.dict;
+              if (Array.isArray(d.customTexts)) state.customTexts = d.customTexts;
+              if (Array.isArray(d.readIds)) state.readIds = d.readIds;
+              saveJSON(LS.dict, state.dict); saveJSON(LS.customTexts, state.customTexts); saveJSON(LS.readIds, state.readIds);
+              updateBadges(); renderLibrary(); renderDictionary();
+              document.getElementById('settingsModal').classList.remove('open');
+              showToast('Данные восстановлены');
+            } catch { showToast('Ошибка файла JSON'); }
+          };
+          r.readAsText(file);
+        });
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+          if (!state.dict.length) return showToast('Словарь пуст');
+          const csv = state.dict.map(d => `"${d.en.replace(/"/g,'""')}","${d.ru.replace(/"/g,'""')}"`).join('\n');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+          a.download = 'lexiread-words.csv';
+          a.click();
+          showToast('CSV скачан');
+        });
+        document.getElementById('clearCacheBtn').addEventListener('click', () => {
+          state.transCache = {};
+          saveJSON(LS.transCache, {});
+          showToast('Кэш переводов очищен');
+        });
+      }
+
+      applyTheme();
+      bindEvents();
+      updateBadges();
+      renderLibrary();
+    })();
+  </script>
+</body>
+</html>
